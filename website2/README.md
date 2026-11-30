@@ -95,3 +95,13 @@ Le CV, le rapport, les images et les coordonnées sont rendus publics avec le po
 La fiche Anicard propose `public/downloads/anicard-windows.zip` et `anicard-linux.zip`. Extraire l’archive à la racine d’un clone Anicard. Le guide inclus décrit l’installation des dépendances ; les lanceurs ne téléchargent ni n’installent automatiquement des logiciels. Le script Python commun prépare la base, démarre les trois services locaux et arrête ses processus avec Ctrl+C. Windows utilise le Python du venv dans `Scripts/`, Linux dans `bin/`. PostgreSQL reste à démarrer séparément lorsqu’une `DATABASE_URL` PostgreSQL est fournie.
 
 Validation sur macOS : syntaxe Python et Bash, contrôle des prérequis, démarrage avec services simulés et arrêt par Ctrl+C. Une exécution native Windows/Linux reste à valider sur ces systèmes.
+
+## Boids — projet « poids »
+
+La fiche « Boids · Nuée d’oiseaux » pointe vers `?demo=boids`. Cette adaptation Canvas/JavaScript fonctionne sur GitHub Pages sans serveur Python ni installation. Le dépôt original reste disponible sur https://github.com/Moka33160/poids.
+
+`src/boids/simulation.js` transpose les règles de `boids.py` (blob GitHub `20297b7ea44905511c6b934c42a5b6bce130c9de`, consulté le 30 novembre 2026) : mise à jour synchrone, voisinage protégé/visuel, séparation, alignement, cohésion, priorité à la fuite, limites de vitesse et rebonds. Le pas de simulation reste de 30 ms, indépendamment du taux de rafraîchissement. Les prédateurs conservent leurs déplacements aléatoires. Polarisation, dispersion et composantes connexes suivent les mesures Python.
+
+La démonstration démarre en pause, permet de modifier le nombre d’oiseaux (20–250), les prédateurs (0–6), les trois coefficients et l’affichage des zones de danger. Le nombre d’oiseaux ou de prédateurs recrée la population ; les coefficients s’appliquent en direct. Les textes suivent les cinq langues du portfolio.
+
+Validation : lint et compilation, comparaison numérique avec le code Python sur 200 pas pour 50 oiseaux avec zéro puis trois prédateurs (aléa des prédateurs neutralisé pour la comparaison), mêmes positions/vitesses/mesures à 1e-7 près. Vérification des bornes et vitesses sur 300 pas pour 250 oiseaux et six prédateurs. Contrôles de démarrage, pause, redémarrage, paramètres, lien depuis la fiche et traduction français/anglais vérifiés dans le navigateur.
